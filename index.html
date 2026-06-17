@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pro Calculator</title>
+  <style>
+    /* 🌈 Animated Gradient Background */
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(270deg, #ff6ec4, #7873f5, #4ade80, #facc15);
+      background-size: 800% 800%;
+      animation: bgAnimation 20s ease infinite;
+      font-family: 'Poppins', sans-serif;
+      transition: background 0.5s;
+    }
+    @keyframes bgAnimation {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* 🪟 Glassmorphism Calculator Panel */
+    .calculator {
+      background: rgba(30, 30, 50, 0.7);
+      backdrop-filter: blur(12px);
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0px 8px 25px rgba(0,0,0,0.6), 0px 0px 20px rgba(255,255,255,0.2);
+      transition: transform 0.3s ease;
+      width: 420px;
+    }
+    .calculator:hover {
+      transform: scale(1.02);
+    }
+
+    /* 🖥️ Display Styling */
+    .display {
+      width: 100%;
+      height: 70px;
+      background: rgba(0,0,0,0.8);
+      color: #00ffcc;
+      font-size: 2.2em;
+      text-align: right;
+      padding: 15px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: inset 0px 0px 10px rgba(0,255,204,0.5);
+      overflow-x: auto;
+    }
+
+    /* 🔘 Buttons Grid */
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-gap: 12px;
+    }
+
+    /* ✨ Button Styling */
+    button {
+      height: 65px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: linear-gradient(145deg, #3c3c4c, #2a2a3a);
+      color: #fff;
+      transition: all 0.3s ease;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.5);
+    }
+    button:hover {
+      background: linear-gradient(145deg, #ff6ec4, #7873f5);
+      color: #fff;
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0px 6px 15px rgba(0,0,0,0.7), 0px 0px 15px rgba(255,255,255,0.4);
+    }
+
+    /* 🎨 Special Buttons */
+    .operator {
+      background: linear-gradient(145deg, #ff9500, #ff6a00);
+      box-shadow: 0px 4px 12px rgba(255,149,0,0.6);
+    }
+    .operator:hover {
+      background: linear-gradient(145deg, #ffb347, #ff6a00);
+    }
+
+    .equal {
+      background: linear-gradient(145deg, #34c759, #28a745);
+      box-shadow: 0px 4px 12px rgba(52,199,89,0.6);
+      grid-column: span 2;
+    }
+    .equal:hover {
+      background: linear-gradient(145deg, #4ade80, #22c55e);
+    }
+
+    .theme-toggle {
+      background: linear-gradient(145deg, #007aff, #0047ab);
+      box-shadow: 0px 4px 12px rgba(0,122,255,0.6);
+      grid-column: span 2;
+    }
+    .theme-toggle:hover {
+      background: linear-gradient(145deg, #00c6ff, #007aff);
+    }
+
+    /* 📜 History Panel */
+    .history {
+      margin-top: 15px;
+      background: rgba(20,20,40,0.7);
+      color: #ccc;
+      padding: 10px;
+      border-radius: 8px;
+      max-height: 120px;
+      overflow-y: auto;
+      font-size: 0.9em;
+      box-shadow: inset 0px 0px 8px rgba(255,255,255,0.1);
+    }
+
+    /* ☀️ Light Mode */
+    .light-mode {
+      background: linear-gradient(135deg, #f0f0f0, #dcdcdc);
+    }
+    .light-mode .calculator {
+      background: #fff;
+      color: #000;
+    }
+    .light-mode .display {
+      background: #eee;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div class="display" id="display">0</div>
+    <div class="buttons">
+      <button onclick="clearDisplay()">C</button>
+      <button onclick="deleteChar()">⌫</button>
+      <button onclick="append('%')">%</button>
+      <button class="operator" onclick="append('/')">÷</button>
+      <button onclick="append('^')">^</button>
+
+      <button onclick="append('7')">7</button>
+      <button onclick="append('8')">8</button>
+      <button onclick="append('9')">9</button>
+      <button class="operator" onclick="append('*')">×</button>
+      <button onclick="append('sqrt(')">√</button>
+
+      <button onclick="append('4')">4</button>
+      <button onclick="append('5')">5</button>
+      <button onclick="append('6')">6</button>
+      <button class="operator" onclick="append('-')">−</button>
+      <button onclick="append('log(')">log</button>
+
+      <button onclick="append('1')">1</button>
+      <button onclick="append('2')">2</button>
+      <button onclick="append('3')">3</button>
+      <button class="operator" onclick="append('+')">+</button>
+      <button onclick="append('sin(')">sin</button>
+
+      <button onclick="append('0')">0</button>
+      <button onclick="append('.')">.</button>
+      <button class="equal" onclick="calculate()">=</button>
+      <button class="theme-toggle" onclick="toggleTheme()">Theme</button>
+      <button onclick="append('cos(')">cos</button>
+    </div>
+    <div class="history" id="history"></div>
+  </div>
+
+  <script>
+    let display = document.getElementById('display');
+    let history = document.getElementById('history');
+    let darkMode = true;
+
+    function append(value) {
+      if (display.innerText === "0") {
+        display.innerText = value;
+      } else {
+        display.innerText += value;
+      }
+    }
+
+    function clearDisplay() {
+      display.innerText = "0";
+    }
+
+    function deleteChar() {
+      display.innerText = display.innerText.slice(0, -1) || "0";
+    }
+
+    function calculate() {
+      try {
+        let expression = display.innerText
+          .replace(/÷/g,'/')
+          .replace(/×/g,'*')
+          .replace(/\^/g,'**');
+        let result = Function("return " + expression)();
+        history.innerHTML += `<div>${display.innerText} = ${result}</div>`;
+        display.innerText = result;
+      } catch {
+        display.innerText = "Error";
+      }
+    }
+
+    function toggleTheme() {
+      darkMode = !darkMode;
+      document.body.classList.toggle('light-mode', !darkMode);
+    }
+  </script>
+</body>
+</html>
